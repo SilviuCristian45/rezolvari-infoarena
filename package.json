@@ -1,0 +1,25 @@
+{
+  "name": "rezolvari-infoarena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "db:init": "node server/init-db.js",
+    "check": "node --check server/index.js && node --check server/db.js && node --check server/auth.js && node --check server/admin.js && node --check server/admin-users.js && node --check server/lessons.js && node --check server/init-db.js && node --check public/js/app.js && node --check public/js/visualizers.js && node --check public/js/visualizer-models.js && node --check public/js/whiteboard.js && node --check public/js/python-runner.js && node --check public/js/pyodide-worker.js && node --check public/js/admin.js"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^9.4.0",
+    "@fastify/jwt": "^8.0.1",
+    "@fastify/multipart": "^8.3.1",
+    "@fastify/rate-limit": "^9.1.0",
+    "@fastify/static": "^7.0.4",
+    "dotenv": "^16.6.1",
+    "fastify": "^4.29.1",
+    "pg": "^8.16.0",
+    "sanitize-html": "^2.17.0"
+  }
+}

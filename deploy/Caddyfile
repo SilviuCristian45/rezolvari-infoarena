@@ -1,0 +1,17 @@
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	root * /var/www/rezolvari-infoarena/public
+
+	@assets path /css/* /js/* /images/* /favicon.ico
+	@uploads path /images/uploads/*
+	header @uploads Content-Security-Policy "default-src 'none'; sandbox"
+	handle @assets {
+		header Cache-Control "public, max-age=0, must-revalidate"
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3001
+	}
+}

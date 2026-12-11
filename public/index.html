@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="stylesheet" href="/css/infoarena-cyan.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap branding">
+      <a class="brand" href="/">rezolvări-<strong>infoarena</strong></a>
+      <p>Rezolvări pas cu pas · Simulatoare interactive · Discuții cu profesori</p>
+    </div>
+    <div class="nav-band">
+      <nav class="wrap" aria-label="Navigare principală">
+        <a href="/" data-section="all">rezolvări</a>
+        <a href="/?difficulty=incepator" data-section="incepator">începători (cls IX)</a>
+        <a href="/?difficulty=intermediar" data-section="intermediar">intermediar (OJI)</a>
+        <a href="/?difficulty=avansat" data-section="avansat">avansați (ONI)</a>
+        <a href="/#discutii" data-section="discussions">discuții</a>
+        <a href="/lectii" data-section="lessons">lecții (IX–XII)</a>
+        <a href="/admin" id="admin-link" hidden>editor articole</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <aside aria-label="Arhivă și cont">
+      <section>
+        <h2>Arhivă rezolvări</h2>
+        <label for="curriculum">Programă</label>
+        <select id="curriculum">
+          <option value="">Toate</option><option value="ix">Clasa a IX-a</option>
+          <option value="x">Clasa a X-a</option><option value="xi">Clasa a XI-a</option>
+          <option value="oji-oni">OJI / ONI</option>
+        </select>
+        <p id="learning-progress" class="learning-progress" role="status"></p>
+        <ul id="problem-links"></ul>
+      </section>
+      <section>
+        <h2>Căutare</h2>
+        <form id="search" class="search" role="search">
+          <input name="q" type="search" maxlength="100" placeholder="ex. cmmdc, cautbin" aria-label="Caută o problemă">
+          <button>Caută</button>
+        </form>
+      </section>
+      <section>
+        <h2>Contul tău</h2>
+        <div id="account">
+          <form id="auth">
+            <label>Utilizator<input name="username" autocomplete="username" required pattern="[a-zA-Z0-9_]{3,32}"></label>
+            <label id="email-field" hidden>E-mail<input name="email" type="email" maxlength="254" autocomplete="email" disabled></label>
+            <label>Parolă<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password"></label>
+            <label class="inline-check"><input name="remember" type="checkbox"> Păstrează-mă autentificat</label>
+            <button id="auth-submit">Autentificare</button>
+            <button id="auth-toggle" class="link-button" type="button">Creează un cont</button>
+          </form>
+        </div>
+        <p id="auth-status" class="error" role="status"></p>
+      </section>
+      <section>
+        <h2>Statistici</h2>
+        <dl class="stats">
+          <div><dt>Rezolvări</dt><dd id="solutions">—</dd></div>
+          <div><dt>Profesori verificați</dt><dd id="teachers">—</dd></div>
+          <div><dt>Membri</dt><dd id="members">—</dd></div>
+        </dl>
+        <time id="clock"></time>
+      </section>
+    </aside>
+    <main id="main">
+      <p>Se încarcă rezolvările…</p>
+      <noscript>Activează JavaScript pentru articole, simulatoare și discuții.</noscript>
+    </main>
+  </div>
+  <footer class="wrap"><a href="/">rezolvări infoarena</a><a href="#main">Sus ↑</a></footer>
+</body>
+</html>

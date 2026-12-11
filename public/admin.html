@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor articole | rezolvări infoarena</title>
+  <link rel="stylesheet" href="/css/infoarena-cyan.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="branding"><a class="brand" href="/">rezolvări-<strong>infoarena</strong></a></div>
+    <div class="nav-band"><nav aria-label="Navigare principală"><a href="/">rezolvări</a><a id="editor-link" href="/admin" aria-current="page">editor articole</a></nav></div>
+  </header>
+  <main class="admin-page">
+    <h1>Editor articole</h1>
+    <p id="admin-status" role="status"></p>
+    <nav class="admin-tabs" aria-label="Secțiuni editor">
+      <button type="button" data-panel="problems" aria-pressed="true">Probleme &amp; Articole</button>
+      <button type="button" data-panel="lessons" aria-pressed="false">Lecții</button>
+      <button type="button" data-panel="teachers" aria-pressed="false" hidden>Profesori Verificați</button>
+      <button type="button" data-panel="moderation" aria-pressed="false" hidden>Moderare Comentarii</button>
+      <button type="button" data-panel="users" aria-pressed="false" hidden>Utilizatori</button>
+      <button type="button" data-panel="sessions" aria-pressed="false" hidden>Setări Sesiuni</button>
+    </nav>
+    <section id="problems">
+      <h2>Probleme existente</h2>
+      <ul id="admin-problems" class="archive"></ul>
+      <h2 id="editor-title">Adaugă problemă</h2>
+      <form id="article-editor">
+        <fieldset class="editor-fields">
+          <legend>Datele problemei</legend>
+          <label>Slug <input name="slug" required maxlength="80" pattern="[a-z0-9][a-z0-9\-]{0,79}"></label>
+          <label>Titlu <input name="title" required maxlength="160"></label>
+          <label>Link infoarena <input name="infoarena_url" required type="url" maxlength="300"></label>
+          <label>Fișiere I/O <input name="io_files" required maxlength="120"></label>
+          <label>Dificultate <select name="difficulty_level"><option value="incepator">Începător</option><option value="intermediar">Intermediar</option><option value="avansat">Avansat</option></select></label>
+          <label>Stele <input name="difficulty_stars" type="number" min="1" max="5" value="1" required></label>
+          <label>Categorie <input name="category" required maxlength="120"></label>
+          <label>Încadrare în programă <input name="curriculum_tag" maxlength="80"></label>
+          <label>Limită de timp <input name="time_limit" required maxlength="100"></label>
+          <label>Limită de memorie <input name="memory_limit" required maxlength="100"></label>
+          <label>Complexitate timp <input name="time_complexity" required maxlength="120"></label>
+          <label>Complexitate memorie <input name="memory_complexity" required maxlength="120"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Articol</legend>
+          <label>Rezumat <textarea name="summary" rows="2" required maxlength="350"></textarea></label>
+          <label>Conținut HTML <textarea name="content_html" rows="8" required maxlength="65000"></textarea></label>
+          <div class="editor-actions">
+            <input id="diagram-file" type="file" accept=".png,.jpg,.jpeg,.webp,.svg" hidden>
+            <button type="button" id="upload-diagram">Încarcă imagine/diagramă</button>
+            <button type="button" id="preview-article">Preview</button>
+          </div>
+          <div id="article-preview" class="panel article-preview" hidden></div>
+          <label>C++ (Școală / Bac) <textarea name="cpp_school_code" rows="8" maxlength="65000" spellcheck="false"></textarea></label>
+          <label>C++ (STL / Olimpiadă) <textarea name="cpp_code" rows="8" required maxlength="65000" spellcheck="false"></textarea></label>
+          <label>Cod sursă Python 3 <textarea name="python_code" rows="8" maxlength="65000" spellcheck="false"></textarea></label>
+          <label>Simulator <select name="visualizer_type"><option value="none">Fără simulator</option><option value="euclid">Euclid</option><option value="binary_search">Căutare binară</option><option value="sieve">Ciur</option><option value="bfs_graph">Grafuri (BFS)</option><option value="dp_lis">Programare dinamică (LIS)</option><option value="merge_sort">Sortare prin interclasare</option><option value="backtracking_perm">Backtracking (permutări)</option><option value="dfs_graph">Grafuri (DFS)</option><option value="dijkstra_graph">Grafuri (Dijkstra)</option><option value="sliding_deque">Minime pe ferestre</option><option value="dp_knapsack">Rucsac 0/1</option><option value="mst_graph">Grafuri (Kruskal)</option><option value="segment_tree">Arbore de intervale</option></select></label>
+          <label>Configurație simulator (JSON) <textarea name="visualizer_config" rows="3" required maxlength="2000" spellcheck="false" aria-describedby="config-help">{}</textarea></label>
+          <p id="config-help"><code>{}</code> folosește valorile implicite. Euclid acceptă <code>a, b</code>, căutarea binară <code>values, target, query</code>, ciurul și permutările <code>n</code>, iar LIS, interclasarea și arborele de intervale <code>values</code>. Minimele pe ferestre folosesc <code>values, k</code>, iar rucsacul <code>items, capacity</code>. Un graf acceptă <code>nodes, edges, start, directed</code>. Nodurile au câmpurile <code>id, x, y</code>. Pentru grafurile ponderate, o muchie are forma <code>[sursă, destinație, cost]</code>.</p>
+        </fieldset>
+        <div class="editor-actions"><button id="save-article">Salvează</button><button type="button" id="new-article">Articol nou</button></div>
+      </form>
+    </section>
+    <section id="lessons" hidden>
+      <h2>Lecții existente</h2>
+      <ul id="admin-lessons" class="archive"></ul>
+      <h2 id="lesson-editor-title">Adaugă lecție</h2>
+      <form id="article-lesson-editor">
+        <fieldset class="editor-fields">
+          <legend>Datele lecției</legend>
+          <label>Slug <input name="slug" required maxlength="120" pattern="[a-z0-9][a-z0-9\-]{0,119}"></label>
+          <label>Clasă <select name="grade"><option>IX</option><option>X</option><option>XI</option><option>XII</option></select></label>
+          <label>Ordinea unității <input name="unit_order" type="number" value="1" min="1" max="1000" required></label>
+          <label>Unitate <input name="unit_title" required maxlength="180"></label>
+          <label>Titlu <input name="title" required maxlength="200"></label>
+          <label>Probleme asociate (slug-uri separate prin virgulă) <input name="related_problem_slugs" maxlength="2000"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Conținut și exemple</legend>
+          <label>Rezumat <textarea name="summary" rows="2" maxlength="350"></textarea></label>
+          <label>Conținut HTML <textarea name="content_html" rows="8" required maxlength="65000"></textarea></label>
+          <div class="editor-actions"><input id="lesson-diagram" type="file" accept=".png,.jpg,.jpeg,.webp,.svg" hidden>
+            <button type="button" id="lesson-upload">Încarcă imagine/diagramă</button>
+            <button type="button" id="lesson-preview-button">Preview</button></div>
+          <div id="lesson-preview" class="panel article-preview" hidden></div>
+          <label>C++ (Școală / Bac) <textarea name="cpp_school_code" rows="8" maxlength="65000" spellcheck="false"></textarea></label>
+          <label>C++ (STL / Olimpiadă) <textarea name="cpp_stl_code" rows="8" maxlength="65000" spellcheck="false"></textarea></label>
+          <label>Python 3 <textarea name="python_code" rows="8" maxlength="65000" spellcheck="false"></textarea></label>
+          <label>Intrare pentru exemplu <textarea name="sample_input" rows="3" maxlength="8000" spellcheck="false"></textarea></label>
+          <label>Schemă și date SQL <textarea name="sql_schema" rows="7" maxlength="65000" spellcheck="false"></textarea></label>
+          <label>Cod SQL <textarea name="sql_code" rows="7" maxlength="65000" spellcheck="false"></textarea></label>
+        </fieldset>
+        <div class="editor-actions"><button id="save-lesson">Salvează lecția</button><button type="button" id="new-lesson">Lecție nouă</button></div>
+      </form>
+    </section>
+    <section id="teachers" hidden>
+      <h2>Conturi de profesori</h2>
+      <label><input id="pending-only" type="checkbox"> Doar în așteptare</label>
+      <table class="metadata admin-table"><thead><tr><th scope="col">Cont</th><th scope="col">Stare</th><th scope="col">Acțiune</th></tr></thead><tbody id="teacher-rows"></tbody></table>
+    </section>
+    <section id="moderation" hidden>
+      <h2>Ultimele 30 de comentarii</h2>
+      <ul id="admin-comments" class="comments"></ul>
+    </section>
+    <section id="users" hidden>
+      <h2>Adaugă cont nou</h2>
+      <form id="new-user" class="user-form">
+        <label>Utilizator <input name="username" required pattern="[a-zA-Z0-9_]{3,32}" autocomplete="off"></label>
+        <label>E-mail <input name="email" type="email" required maxlength="254"></label>
+        <label>Parolă <input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <button id="generate-user-password" type="button">Generează parolă</button>
+        <label>Rol <select name="role"><option value="student">Elev</option><option value="teacher">Profesor</option><option value="admin">Administrator</option></select></label>
+        <label class="inline-check"><input name="is_verified_teacher" type="checkbox"> Profesor verificat</label>
+        <button>Adaugă cont</button>
+      </form>
+      <h2>Conturi existente</h2>
+      <form id="user-filter" class="user-form">
+        <label>Caută cont <input name="q" type="search" maxlength="100"></label>
+        <label>Rol <select name="role"><option value="">Toate</option><option value="student">Elev</option><option value="teacher">Profesor</option><option value="admin">Administrator</option></select></label>
+        <button>Caută</button>
+      </form>
+      <div class="table-scroll"><table class="metadata admin-table users-table">
+        <thead><tr><th scope="col">Cont</th><th scope="col">Rol și verificare</th><th scope="col">Stare</th><th scope="col">Ultimul login</th><th scope="col">Acțiuni</th></tr></thead>
+        <tbody id="user-rows"></tbody>
+      </table></div>
+    </section>
+    <section id="sessions" hidden>
+      <h2>Durata sesiunilor noi</h2>
+      <form id="session-settings" class="user-form">
+        <label>Sesiune standard (ore) <input name="session_ttl_hours" type="number" min="1" max="720" required></label>
+        <label>Ține-mă minte (zile) <input name="remember_session_ttl_days" type="number" min="1" max="90" required></label>
+        <button>Salvează</button>
+      </form>
+      <h2>Revocare globală</h2>
+      <label class="inline-check"><input id="include-admin-session" type="checkbox"> Include sesiunea mea</label>
+      <button id="revoke-all" type="button">Deconectează toți utilizatorii</button>
+    </section>
+    <dialog id="password-dialog">
+      <h2 id="password-dialog-title">Parolă nouă</h2>
+      <label>Parolă <input id="generated-password" readonly></label>
+      <div class="editor-actions"><button type="button" id="copy-password">Copiază parola</button><button type="button" id="close-password">Închide</button></div>
+      <p id="copy-password-status" role="status"></p>
+    </dialog>
+  </main>
+</body>
+</html>

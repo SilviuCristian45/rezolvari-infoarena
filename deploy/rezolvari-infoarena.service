@@ -1,0 +1,23 @@
+[Unit]
+Description=Rezolvari Infoarena (Fastify + PostgreSQL)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/rezolvari-infoarena
+EnvironmentFile=/var/www/rezolvari-infoarena/server/.env
+ExecStart=/usr/bin/env NODE_ENV=production /usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+MemoryMax=256M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/rezolvari-infoarena/public/images/uploads
+
+[Install]
+WantedBy=multi-user.target
